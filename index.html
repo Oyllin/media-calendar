@@ -387,7 +387,7 @@
 
   <div class="foot">
     <span class="note" id="footNote"></span><br>
-    平台缩写对照：红 = 小红书 · 微 = 微博 · 视 = 视频号 · 绿 = 微信公众号 · 书 = 微信小绿书<br>
+    平台缩写对照：红 = 小红书 · 微 = 微博 · 视 = 视频号 · 绿 = 微信公众号 · 抖 = 抖音<br>
     数据来源：自媒体发布日历.xlsx（9月已确认）· 用户提供（10月已确认）· 11—12月待补充
   </div>
   </div><!-- /planView -->
@@ -404,8 +404,7 @@ const PLATFORMS = [
   {key:'xhs', abbr:'红', name:'小红书',     color:'#FF3B5C', soft:'#FFEDF0'},
   {key:'wb',  abbr:'微', name:'微博',       color:'#F5900C', soft:'#FFF4E5'},
   {key:'sph', abbr:'视', name:'视频号',     color:'#6C5CE7', soft:'#EFEDFF'},
-  {key:'gzh', abbr:'绿', name:'微信公众号', color:'#0AA86A', soft:'#E7F7F1'},
-  {key:'xls', abbr:'书', name:'微信小绿书', color:'#12B76A', soft:'#E6F8EF'}
+  {key:'gzh', abbr:'绿', name:'微信公众号', color:'#0AA86A', soft:'#E7F7F1'}
   /* 2026-11-26 用户要求「抖音基本都删掉」：已从全部排期 plats 移除 dy，并下线 PLATFORMS 的 dy 项
      （筛选按钮 / 平台统计 / 图例 / 清单视图都不再出现抖音）。如需恢复：把下面这行加回并在末尾补逗号
      {key:'dy',  abbr:'抖', name:'抖音',       color:'#2A2F3A', soft:'#EDEFF3'} */
@@ -417,7 +416,6 @@ const PLAT_STATS = {
   wb: [['read','阅读量'],['like','点赞'],['comment','评论'],['share','转发']],
   sph:[['play','播放量'],['like','点赞'],['comment','评论'],['share','转发']],
   gzh:[['read','阅读量'],['look','在看'],['like','点赞'],['share','分享']],
-  xls:[['read','阅读量'],['like','点赞'],['comment','评论'],['share','分享']],
   dy: [['play','播放量'],['like','点赞'],['comment','评论'],['share','转发']]
 };
 const GROUPS = [
@@ -632,11 +630,11 @@ const ITEMS = [
   /* 每周六固定：专业向内容（红/微/绿；栏目单双周轮换 单周=科学答案 / 双周=科研前线） */
   {date:'2026-12-05', group:'pro',   col:'科学答案',     title:'专业向内容',            plats:['xhs','wb','gzh']},
   {date:'2026-12-07', group:'sun',   col:'品牌·一般向',   title:'大雪图文',              plats:['xhs','wb','gzh']},
-  {date:'2026-12-10', group:'other', col:'线下活动',     title:'经销商倒计时4天（仅微信小绿书）图文', plats:['xls']},
+  {date:'2026-12-10', group:'other', col:'线下活动',     title:'经销商倒计时4天图文',            plats:['gzh']},
   {date:'2026-12-10', group:'pro',   col:'科研前线',     title:'IFSCC主席到访推文',      plats:['gzh']},
-  {date:'2026-12-12', group:'other', col:'线下活动',     title:'经销商大会倒计时3天图文（仅微信小绿书）', plats:['xls']},
+  {date:'2026-12-12', group:'other', col:'线下活动',     title:'经销商大会倒计时3天图文',        plats:['gzh']},
   {date:'2026-12-12', group:'pro',   col:'科研前线',     title:'专业向内容',            plats:['xhs','wb','gzh']},
-  {date:'2026-12-14', group:'other', col:'线下活动',     title:'经销商大会倒计时1天图文（仅微信小绿书）', plats:['xls']},
+  {date:'2026-12-14', group:'other', col:'线下活动',     title:'经销商大会倒计时1天图文',        plats:['gzh']},
   {date:'2026-12-14', group:'pro',   col:'科研前线',     title:'IFSCC主席到访图文',      plats:['xhs','wb','gzh']},
   {date:'2026-12-15', group:'sun',   col:'品牌·一般向',   title:'品牌维权案件图文',        plats:['xhs']},
   {date:'2026-12-18', group:'other', col:'线下活动',     title:'经销商大会推文',          plats:['gzh']},
