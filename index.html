@@ -130,6 +130,9 @@
   .dnum b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
   .dnum .tbadge{font-size:10px;font-weight:700;color:#fff;background:#FF3B5C;border-radius:999px;padding:1px 7px}
   .dnum .wdoff{font-size:10px;color:var(--ink-3)}
+  .day.nopost{border-color:#FFB3BF;background:#FFF7F8}
+  .dnum b.day-red{color:#FF2442}
+  .dnum .day-note{font-size:10px;font-weight:700;color:#FF2442;background:#FFE9EC;border-radius:4px;padding:1px 5px;white-space:nowrap}
 
   .item{border-radius:10px;padding:7px 9px;cursor:pointer;border:1px solid transparent;transition:.15s;position:relative}
   .item:hover{transform:translateY(-1px);filter:brightness(.985)}
@@ -426,6 +429,8 @@ const WEEKDAYS = ['周一','周二','周三','周四','周五','周六','周日'
 const WK_CN = ['一','二','三','四','五'];
 /* 今天：实时跟随打开页面的真实日期（浏览器本地时区） */
 const TODAY = fmt(new Date());
+/* 特殊日期标注：日期标红 + 日期旁注明（不新增排期条目） */
+const DAY_NOTES = {'2026-12-13':'不做内容发布'};
 
 /* 月份：起点均为周一，终点均为周日
    start/days  = 「归属范围」：唯一切分、互不重叠（DAY_MAP / 统计 / 合计以此为准，保证不重复计数）
@@ -1069,8 +1074,10 @@ function renderCal(){
     wd.forEach(d=>{
       const has = (occ[d.date]||[]).length>0;
       const isToday = d.date===TODAY;
-      html += `<div class="day ${has?'':'dim'} ${isToday?'today':''}">
-        <div class="dnum"><b>${esc(d.label)}</b>
+      const note = DAY_NOTES[d.date] || '';
+      html += `<div class="day ${has?'':'dim'} ${isToday?'today':''} ${note?'nopost':''}">
+        <div class="dnum"><b class="${note?'day-red':''}">${esc(d.label)}</b>
+          ${note?`<span class="day-note">${esc(note)}</span>`:''}
           ${isToday?'<span class="tbadge">今天</span>':'<span class="wdoff">'+WEEKDAYS[d.wd-1]+'</span>'}</div>
         <div class="items">`;
       if(has){
